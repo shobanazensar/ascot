@@ -249,10 +249,15 @@ export class PolicycenterPage extends BasePage {
       this.page.getByText('New Submission', { exact: true }))).click();
   }
 
+  // New Submissions product list: click Select on the "Personal Auto" row. The row order depends on the account
+  // (e.g. Go Commercial Auto can be listed first), so the row is found by its product name, never by position.
   async selectPersonalAuto(): Promise<void> {
+    const row = this.page.locator('tr[id*="ProductSelectionLV-"]')
+      .filter({ has: this.page.locator('[id$="-Name"]').getByText("Personal Auto", { exact: true }) });
     await (await this.el("selectPersonalAuto",
-      this.page.getByRole("button", { name: "Select", exact: true }).first(),
-      this.page.getByText("Select", { exact: true }))).click();
+      row.locator('[id$="-addSubmission"]'),
+      row.getByRole("button", { name: "Select", exact: true }),
+      row.getByText("Select", { exact: true }))).click();
   }
 
   async clickNext(): Promise<void> { await (await this.button("Next")).click(); }

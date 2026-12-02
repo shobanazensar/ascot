@@ -20,6 +20,9 @@ import { loadRatingPolicies, toRatingInput } from "../utils/ratingTestData";
 
 // PolicyCenter application URL (override with the POLICYCENTER_URL environment variable)
 const POLICYCENTER_URL = process.env.POLICYCENTER_URL || "https://pc-dev-gwcpdev.zensar.zeta1-andromeda.guidewire.net/PolicyCenter.do";
+// The account the submission is created on. It must have the existing driver from the test data (John Smith): TEST ACCOUNT does.
+// Opened by number rather than "first recent account", because the recent list changes whenever anyone opens an account.
+const ACCOUNT_NUMBER = process.env.PC_ACCOUNT_NUMBER || "3327200028";
 
 const rateBook = loadRateBook();
 const data = loadRatingPolicies();
@@ -122,9 +125,8 @@ test.describe("TC00010 - Personal Auto rating (calculated from the rate book)", 
       await pc.enterPassword(credentials.password);
       await pc.clickLogin();
 
-      logger.step(++step, "Account menu > first account > Actions > New Submission > Personal Auto");
-      await pc.openAccountMenu();
-      await pc.selectFirstRecentAccount();
+      logger.step(++step, `Account ${ACCOUNT_NUMBER} > Actions > New Submission > Personal Auto`);
+      await pc.openAccountByNumber(ACCOUNT_NUMBER);
       await pc.openActions();
       await pc.chooseNewSubmission();
       await pc.selectPersonalAuto();

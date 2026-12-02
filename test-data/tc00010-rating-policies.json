@@ -50,7 +50,7 @@
         { "coverage": "Uninsured Motorist - Property Damage", "selected": true, "note": "California fixes the limit at 3,500" },
         { "coverage": "Mexico Coverage - Limited", "selected": true, "note": "On by default; removed by the edit" },
         { "coverage": "Comprehensive", "selected": true, "value": "500" },
-        { "coverage": "Collision", "selected": true, "value": "1,000" },
+        { "coverage": "Collision", "selected": true, "value": "500" },
         { "coverage": "Towing and Labor", "selected": true, "value": "100" },
         { "coverage": "Rental Reimbursement", "selected": true, "value": "30 days x 25/day" }
       ],

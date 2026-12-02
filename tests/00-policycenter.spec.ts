@@ -7,6 +7,9 @@ import { PolicycenterPage } from "../pages/PolicycenterPage";
 // PolicyCenter application URL (override with the POLICYCENTER_URL environment variable).
 // Always PolicyCenter: the shared qa-autopilot.config.json on this branch points at ClaimCenter, so it is not used here.
 const POLICYCENTER_URL = process.env.POLICYCENTER_URL || "https://pc-dev-gwcpdev.zensar.zeta1-andromeda.guidewire.net/PolicyCenter.do";
+// The account the submission is created on. It must have the existing driver from the test data (John Smith): TEST ACCOUNT does.
+// Opened by number rather than "first recent account", because the recent list changes whenever anyone opens an account.
+const ACCOUNT_NUMBER = process.env.PC_ACCOUNT_NUMBER || "3327200028";
 
 const loadRuntimeConfig = (testCaseId: string) => {
   const cfgPath = path.join(process.cwd(), 'qa-autopilot.config.json');
@@ -90,9 +93,8 @@ test.describe("Underwriter creates a Personal Auto submission from the first rec
     await policycenterPage.enterPassword(credentials.password);
     await policycenterPage.clickLogin();
 
-    logger.step(++step, 'Account menu > first account in the list');
-    await policycenterPage.openAccountMenu();
-    await policycenterPage.selectFirstRecentAccount();
+    logger.step(++step, `Account tab: open account ${ACCOUNT_NUMBER}`);
+    await policycenterPage.openAccountByNumber(ACCOUNT_NUMBER);
 
     logger.step(++step, 'Actions > New Submission');
     await policycenterPage.openActions();
